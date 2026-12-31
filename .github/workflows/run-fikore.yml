@@ -1,7 +1,7 @@
 name: Build and Run FikoRE
 
 on:
-  workflow_dispatch: # Lets you manually tap a "Run workflow" button on your phone
+  workflow_dispatch:
 
 jobs:
   build-and-simulate:
@@ -14,7 +14,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential python3-venv
+          sudo apt-get install -y build-essential python3-venv libmnl-dev libnetfilter-queue-dev
           python3 -m venv .venv
           . .venv/bin/activate
           pip install numpy matplotlib
