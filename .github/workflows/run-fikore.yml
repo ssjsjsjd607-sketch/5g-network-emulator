@@ -14,10 +14,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential python3-venv libmnl-dev libnetfilter-queue-dev
-          python3 -m venv .venv
-          . .venv/bin/activate
-          pip install numpy matplotlib
+          sudo apt-get install -y build-essential libmnl-dev libnetfilter-queue-dev python3-numpy python3-matplotlib
 
       - name: Compile FikoRE
         run: make
