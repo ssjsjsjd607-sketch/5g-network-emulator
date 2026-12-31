@@ -1,3 +1,4 @@
+
 name: Build and Run FikoRE
 
 on:
@@ -24,3 +25,15 @@ jobs:
           make test
           make smoke
           bash run_scripts/run_offline.sh
+
+      - name: Package outputs into a folder
+        run: |
+          mkdir -p fikore-results
+          cp -r bin/ fikore-results/
+          find . -maxdepth 3 \( -name "*.png" -o -name "*.csv" -o -name "*.txt" \) -exec cp {} fikore-results/ \;
+
+      - name: Upload FikoRE Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: fikore-outputs
+          path: fikore-results/
