@@ -1,0 +1,29 @@
+name: Build and Run FikoRE
+
+on:
+  workflow_dispatch: # Lets you manually tap a "Run workflow" button on your phone
+
+jobs:
+  build-and-simulate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential python3-venv
+          python3 -m venv .venv
+          . .venv/bin/activate
+          pip install numpy matplotlib
+
+      - name: Compile FikoRE
+        run: make
+
+      - name: Run tests and offline simulation
+        run: |
+          make test
+          make smoke
+          bash run_scripts/run_offline.sh
